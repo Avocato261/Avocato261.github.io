@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>San Valentín</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #ffe6f0;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    #yesBtn {
+      background-color: green;
+    }
+
+    #noBtn {
+      background-color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img id="mainImg" src="https://media.tenor.com/VIChDQ6ejRQAAAAj/jumping-bear-hearts-no-png.gif" />
+    <h1 id="question">¿Quieres ser mi san valentín? 💘</h1>
+    <div id="buttons">
+      <button id="yesBtn">Si</button>
+      <button id="noBtn">No</button>
+    </div>
+    <div id="result" style="display:none;">
+      <img src="https://media.tenor.com/2roX3uxz_68AAAAi/cute-kawaii.gif" />
+      <h1 style="color:pink;">Graciaaaaas!!! 💖🎉</h1>
+      <h1 style="color:pink;">Estoy apreciando mucho conocerte nuevamente, sin ninguna prisa. Cada día es un nuevo descubrimiento, una agradable sorpresa.</h1>
+      <h1 style="color:pink;">Eeres la mejor persona del mundo y me haces muy feliz!!</h1>
+
+    </div>
+  </div>
+
+  <script>
+    const noPhrases = [
+      "No 💔",
+      "¿Por favor? 🥺",
+      "¡Seríamos tan lindos juntos! 💕",
+      "¿Una oportunidad más, por favor?",
+      "No rompas mi corazón :(",
+      "¿Qué tal un tal vez?",
+      "Piénsalo otra vez 😢",
+      "Vamos, di que sí",
+      "Mi corazón no resistirá otro no",
+      "Vamos, di que sí",
+      "Por favor, por favor, por favor"
+    ];
+
+    let noClicks = 0;
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const result = document.getElementById("result");
+    const buttons = document.getElementById("buttons");
+    const question = document.getElementById("question");
+    const mainImg = document.getElementById("mainImg");
+
+    yesBtn.addEventListener("click", () => {
+      buttons.style.display = "none";
+      question.style.display = "none";
+      mainImg.style.display = "none";
+      result.style.display = "block";
+    });
+
+    noBtn.addEventListener("click", () => {
+      noClicks++;
+      const size = (noClicks * 20) + 16;
+      yesBtn.style.fontSize = size + "px";
+
+      if (noClicks > 0) {
+        const index = Math.min(noClicks - 1, noPhrases.length - 1);
+        noBtn.textContent = noPhrases[index];
+      }
+    });
+  </script>
+</body>
+</html>
